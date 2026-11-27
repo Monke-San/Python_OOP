@@ -1,11 +1,15 @@
 class Animal:
     """Класс, содержащий информацию о животном."""
 
-    def __init__(self, name="Неизвестно", animal_class="Неизвестен", average_weight=1):
+    def __init__(
+        self,
+        name="Неизвестно",
+        animal_class="Неизвестен",
+        average_weight=1
+    ):
         self.__name = "Неизвестно"
         self.__animal_class = "Неизвестен"
         self.__average_weight = 1
-
         self.set_name(name)
         self.set_animal_class(animal_class)
         self.set_average_weight(average_weight)
@@ -61,17 +65,14 @@ class Menu:
     """Класс для работы с меню."""
 
     def __init__(self, animals):
-        if not animals:
-            raise ValueError("Список животных не должен быть пустым!")
-
         self.__animals = animals
         self.__current_animal = animals[0]
 
     def run(self):
         end = False
-
         while not end:
-            print("\nМЕНЮ:")
+            print(f"\nТекущее животное: {self.__current_animal.get_name()}")
+            print("МЕНЮ:")
             print("1. Показать информацию")
             print("2. Изменить название")
             print("3. Изменить класс животного")
@@ -85,57 +86,33 @@ class Menu:
 
             if choice == "1":
                 self.__current_animal.show_info()
-
             elif choice == "2":
                 name = input("Введите новое название: ")
                 self.__current_animal.set_name(name)
-
             elif choice == "3":
                 animal_class = input("Введите новый класс: ")
                 self.__current_animal.set_animal_class(animal_class)
-
             elif choice == "4":
-                try:
-                    weight = float(input("Введите новый вес: "))
-                    self.__current_animal.set_average_weight(weight)
-                except ValueError:
-                    print("Нужно ввести число!")
-
+                weight = float(input("Введите новый вес: "))
+                self.__current_animal.set_average_weight(weight)
             elif choice == "5":
-                try:
-                    amount = float(input("На сколько увеличить вес: "))
-                    self.__current_animal.increase_weight(amount)
-                except ValueError:
-                    print("Нужно ввести число!")
-
+                amount = float(input("На сколько увеличить вес: "))
+                self.__current_animal.increase_weight(amount)
             elif choice == "6":
-                try:
-                    amount = float(input("На сколько уменьшить вес: "))
-                    self.__current_animal.decrease_weight(amount)
-                except ValueError:
-                    print("Нужно ввести число!")
-
+                amount = float(input("На сколько уменьшить вес: "))
+                self.__current_animal.decrease_weight(amount)
             elif choice == "7":
                 print("Список животных:")
-
-                for i, animal in enumerate(self.__animals, start=1):
-                    print(f"{i}. {animal.get_name()}")
-
-                try:
-                    number = int(input("Выберите животное: "))
-
-                    if 1 <= number <= len(self.__animals):
-                        self.__current_animal = self.__animals[number - 1]
-                    else:
-                        print("Такого животного нет!")
-
-                except ValueError:
-                    print("Нужно ввести число!")
-
+                for i in range(len(self.__animals)):
+                    print(f"{i + 1}. {self.__animals[i].get_name()}")
+                number = int(input("Выберите животное: "))
+                if 1 <= number <= len(self.__animals):
+                    self.__current_animal = self.__animals[number - 1]
+                else:
+                    print("Такого животного нет!")
             elif choice == "0":
                 print("Работа программы завершена.")
                 end = True
-
             else:
                 print("Неверная команда!")
 
